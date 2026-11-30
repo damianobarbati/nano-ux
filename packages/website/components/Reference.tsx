@@ -646,7 +646,7 @@ export const Reference = ({ className }: ReferenceProps) => {
 	}, []);
 
 	return (
-		<div className={cx("min-w-0 py-12", className)}>
+		<div className={cx("min-w-0 py-12 wrap-anywhere", className)}>
 			<h1 className="typo-lg">Documentation</h1>
 			<div className="mt-8 grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
 				<SectionNav
