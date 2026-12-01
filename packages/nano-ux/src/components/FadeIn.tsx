@@ -17,23 +17,34 @@ export const FadeIn = ({
 	...sectionProps
 }: FadeInProps) => {
 	const section = React.useRef<HTMLElement>(null);
-	const [isVisible, setIsVisible] = React.useState(false);
+	const [isPending, setIsPending] = React.useState(false);
 
 	React.useEffect(() => {
 		const element = section.current;
-		if (!element) return;
+		if (!element || !("IntersectionObserver" in window)) return;
 
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			setIsVisible(true);
-			return;
-		}
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+		let isInitialCheck = true;
 
 		const observer = new IntersectionObserver(
 			([entry]) => {
+				if (isInitialCheck) {
+					isInitialCheck = false;
+
+					if (entry.isIntersecting) {
+						observer.disconnect();
+						return;
+					}
+
+					setIsPending(true);
+					return;
+				}
+
 				if (!entry.isIntersecting) return;
 
-				setIsVisible(true);
-				observer.unobserve(entry.target);
+				setIsPending(false);
+				observer.disconnect();
 			},
 			{ threshold: 0.12 },
 		);
@@ -46,8 +57,10 @@ export const FadeIn = ({
 		<section
 			{...sectionProps}
 			className={cx(
-				"transition-[opacity,transform] duration-600 ease-out motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none",
-				isVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+				"transition-[opacity,translate] duration-600 ease-out motion-reduce:translate-none motion-reduce:opacity-100 motion-reduce:transition-none",
+				isPending
+					? "translate-y-3 opacity-0 transition-none"
+					: "translate-y-0 opacity-100",
 				className,
 			)}
 			ref={section}
