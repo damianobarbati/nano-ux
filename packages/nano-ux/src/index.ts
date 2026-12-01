@@ -191,7 +191,10 @@ export {
 	TogglePropsSchema,
 } from "./controls/Toggle.tsx";
 
-export { useAnchorScroll } from "./hooks/useAnchorScroll.ts";
+export {
+	type AnchorScrollOptions,
+	useAnchorScroll,
+} from "./hooks/useAnchorScroll.ts";
 
 export {
 	type TablePageRequest,
