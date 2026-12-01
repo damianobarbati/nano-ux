@@ -211,6 +211,11 @@ export type {
 } from "./hooks/useSelectOptions.ts";
 
 export {
+	type ThemeVariables,
+	useThemeVariables,
+} from "./hooks/useThemeVariables.ts";
+
+export {
 	ICheck,
 	IChevronDown,
 	IClose,
