@@ -56,6 +56,7 @@ export const useAnchorScroll = ({
 			const atPageEnd =
 				Math.ceil(window.scrollY + window.innerHeight) >=
 				document.documentElement.scrollHeight;
+
 			const readingLine = Math.min(160, window.innerHeight * 0.4);
 
 			const activeElement = atPageEnd
@@ -71,13 +72,16 @@ export const useAnchorScroll = ({
 						"",
 						window.location.pathname + window.location.search,
 					);
+
 				return;
 			}
 
 			const activeSection = activeElement.closest("section");
+
 			const currentTarget = document.getElementById(
 				window.location.hash.slice(1),
 			);
+
 			if (
 				activeSection &&
 				currentTarget &&

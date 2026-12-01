@@ -94,6 +94,13 @@
 }
 
 @layer components {
+  .site-container {
+    width: 100%;
+    max-width: var(--site-max-width);
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+  }
+
   .anchor {
     @apply cursor-pointer border-0 bg-transparent p-0 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current;
     color: LinkText;
