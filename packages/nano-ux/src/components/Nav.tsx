@@ -17,6 +17,7 @@ export const NavPropsSchema = z.object({
 	children: z.custom<React.ReactNode>(),
 	openLabel: z.optional(z.string()),
 	closeLabel: z.optional(z.string()),
+	autoFocus: z.optional(z.boolean()),
 });
 
 export type NavProps = z.infer<typeof NavPropsSchema>;
@@ -28,6 +29,7 @@ export const Nav = ({
 	children,
 	openLabel = strings?.open ?? "Open navigation",
 	closeLabel = strings?.close ?? "Close navigation",
+	autoFocus = true,
 }: NavProps) => {
 	const [open, setOpen] = React.useState(false);
 	const panelId = React.useId();
@@ -40,7 +42,9 @@ export const Nav = ({
 
 		dialog.showModal();
 		setOpen(true);
-		dialog.querySelector<HTMLElement>("nav a[href]")?.focus();
+
+		if (autoFocus) dialog.querySelector<HTMLElement>("nav a[href]")?.focus();
+		else dialog.focus();
 	};
 
 	const handleDismiss = () => {
@@ -117,13 +121,15 @@ export const Nav = ({
 
 			panel.current?.close();
 			setOpen(false);
-			panel.current?.querySelector<HTMLElement>("nav a[href]")?.focus();
+
+			if (autoFocus)
+				panel.current?.querySelector<HTMLElement>("nav a[href]")?.focus();
 		};
 
 		handleResize();
 		desktop.addEventListener("change", handleResize);
 		return () => desktop.removeEventListener("change", handleResize);
-	}, [open]);
+	}, [open, autoFocus]);
 
 	return (
 		<>
@@ -144,8 +150,9 @@ export const Nav = ({
 				ref={panel}
 				role={open ? "dialog" : "presentation"}
 				aria-label={open ? label : undefined}
+				tabIndex={-1}
 				data-nano-nav-open={open || undefined}
-				className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-[min(20rem,80vw)] overflow-y-auto overscroll-contain border-r border-border bg-surface p-4 text-fg shadow-xl backdrop:bg-fg/40 lg:contents"
+				className="fixed inset-y-0 left-0 m-0 h-auto max-h-none w-[min(20rem,80vw)] overflow-y-auto overscroll-contain border-r border-border bg-surface pt-[max(1rem,env(safe-area-inset-top))] pr-4 pb-[max(1rem,env(safe-area-inset-bottom))] pl-4 text-fg shadow-xl outline-none backdrop:bg-fg/40 lg:contents"
 				onKeyDown={handlePanelKeyDown}
 				onCancel={handleCancel}
 				onClick={handlePanelClick}
