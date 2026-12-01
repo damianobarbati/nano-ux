@@ -57,10 +57,10 @@ export const FadeIn = ({
 		<section
 			{...sectionProps}
 			className={cx(
-				"transition-[opacity,translate] duration-600 ease-out motion-reduce:translate-none motion-reduce:opacity-100 motion-reduce:transition-none",
+				"motion-reduce:translate-none motion-reduce:opacity-100 motion-reduce:transition-none",
 				isPending
-					? "translate-y-3 opacity-0 transition-none"
-					: "translate-y-0 opacity-100",
+					? "translate-y-3 opacity-0"
+					: "translate-y-0 opacity-100 transition-[opacity,translate] duration-1500 ease-out",
 				className,
 			)}
 			ref={section}

@@ -280,7 +280,7 @@ const Theme = ({ brand, onBrandChange }: BrandProps) => {
 	const css = [":root {", ...declarations, "}"].join("\n");
 
 	return (
-		<FadeIn aria-labelledby="theme" className="home-theme py-12">
+		<FadeIn aria-labelledby="theme" className="py-12">
 			<h2 id="theme" className="typo-lg scroll-mt-6">
 				Customize the theme
 			</h2>
