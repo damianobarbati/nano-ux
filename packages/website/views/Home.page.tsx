@@ -34,6 +34,7 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 
+import { Logo } from "../components/Logo.tsx";
 import { ThemeDrawer } from "../components/ThemeDrawer.tsx";
 
 import {
@@ -48,8 +49,6 @@ import {
 	signupActivityByCountry,
 	signupSeries,
 } from "../data.ts";
-
-const lightLogo = `${import.meta.env.BASE_URL}logo-light.svg`;
 
 const ChartBar = React.lazy(async () => {
 	const { ChartBar } = await import("nano-ux/charts/bar");
@@ -100,9 +99,9 @@ export const Page = () => {
 						className="heading-hero flex flex-col items-center text-balance"
 					>
 						<strong className="mb-1 flex items-center gap-[0.2em] whitespace-nowrap max-[390px]:text-[14vw] md:max-lg:text-[7vw]">
-							<img src={lightLogo} className="size-[0.8em] shrink-0" />
-							nano-ux
-							<img src={lightLogo} className="size-[0.8em] shrink-0" />
+							<Logo className="size-[0.8em] shrink-0" />
+							<span className="trim-ex">nano-ux</span>
+							<Logo className="size-[0.8em] shrink-0" />
 						</strong>
 						<span>Write less.</span>
 						<span>Ship more.</span>

@@ -4,8 +4,7 @@ import { initNavScroll } from "nano-ux/helpers";
 import { IGitHub, ILinkedIn } from "nano-ux/icons";
 import React from "react";
 import { ContactButton } from "./components/ContactButton.tsx";
-
-const darkLogo = `${import.meta.env.BASE_URL}logo-dark.svg`;
+import { Logo } from "./components/Logo.tsx";
 
 type LayoutProps = { className?: string; children: React.ReactNode };
 
@@ -33,16 +32,13 @@ export const Layout = ({ className, children }: LayoutProps) => {
 				</Nav>
 				<a
 					href="./"
-					className="inline-flex items-center gap-1 text-xl font-semibold no-underline lg:order-first"
+					className="inline-flex items-center text-xl font-semibold no-underline lg:order-first"
 				>
-					<img
-						className="brand-logo size-[32px] max-lg:order-last"
-						src={darkLogo}
-						alt=""
-					/>
+					<Logo className="size-[32px]" />
 					<span className="text-box-trim leading-none max-lg:trim-ex">
 						nano-ux
 					</span>
+					<Logo className="size-[32px]" />
 				</a>
 				<div className="ms-auto flex shrink-0 items-center gap-3 text-sm sm:gap-5">
 					<ContactButton />
@@ -66,9 +62,10 @@ export const Layout = ({ className, children }: LayoutProps) => {
 				{children}
 			</main>
 			<footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border py-6">
-				<div className="flex items-center gap-2 font-semibold">
-					<img className="brand-logo size-8" src={darkLogo} alt="" />
+				<div className="flex items-center font-semibold">
+					<Logo className="size-8" />
 					<span>nano-ux</span>
+					<Logo className="size-8" />
 				</div>
 				<p className="m-0 text-sm">
 					Copyright{" "}
