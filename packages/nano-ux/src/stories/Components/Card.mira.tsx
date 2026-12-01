@@ -20,9 +20,10 @@ export const Preview = () => (
 		{examples.map(({ name, hue, flat }) => {
 			const tintClass = hue && `tint-${hue}`;
 			const glowClass = !flat && (hue ? `glow-${hue}` : "glow");
-			const appearance = cx("card-tint", tintClass, glowClass);
+			const elevatedClass = !flat && "card-elevated";
+			const appearance = cx("card-tint", tintClass, glowClass, elevatedClass);
 
-			const modifiers = ["card-tint", tintClass, glowClass]
+			const modifiers = ["card-tint", tintClass, glowClass, elevatedClass]
 				.filter(Boolean)
 				.join(" and .");
 

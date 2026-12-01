@@ -13,6 +13,7 @@
 
 @source inline("{bg,text,border,tint,glow,text-glow,button-tone}-{cocoa,lime,fern,mint,seafoam,glacier,cyan,ocean,klein,violet,berry,pitaya,morello}");
 @source inline("bg-{cocoa,lime,fern,mint,seafoam,glacier,cyan,ocean,klein,violet,berry,pitaya,morello}-tint");
+@source inline("card-elevated");
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -271,16 +272,26 @@ html:has(dialog[data-nano-dialog][open]) body {
 }
 
 :where(.glow) {
-  @apply glow-[color:var(--theme-primary,var(--color-brand,light-dark(black,white)))];
+  @apply glow-[color:var(--theme-primary,var(--color-brand,currentColor))];
 }
 
 @utility glow-* {
   --glow-color: --value(--color-*, [color]);
+  --glow-radius: 1em;
+  filter: drop-shadow(
+      0 0 calc(var(--glow-radius) * 0.22)
+        color-mix(in srgb, var(--glow-color) 65%, transparent)
+    )
+    drop-shadow(
+      0 0 calc(var(--glow-radius) * 0.9)
+        color-mix(in srgb, var(--glow-color) 22%, transparent)
+    );
+}
+
+@utility card-elevated {
   box-shadow:
     inset 0 1px 0 light-dark(white, rgb(255 255 255 / 22%)),
-    0 4px 18px light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 8%)),
-    0 0 5rem color-mix(in srgb, var(--glow-color) 9%, transparent),
-    var(--glow-shadow, 0 0 transparent);
+    0 4px 18px light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 8%));
 }
 
 .robinson-map path:hover {

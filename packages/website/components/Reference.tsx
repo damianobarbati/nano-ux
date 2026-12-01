@@ -715,27 +715,36 @@ export const Reference = ({ className }: ReferenceProps) => {
 							aria-labelledby={`reference-${section.id}-heading`}
 						>
 							<h2 id={`reference-${section.id}-heading`}>{section.title}</h2>
-							{section.entries.map(
-								({ id, kind, title, description, language, text, preview }) => (
-									<article key={id} id={id} className="min-w-0 scroll-mt-6">
-										<h3>
-											<small className="inline text-sm">{kind}</small> {title}
-										</h3>
-										<p className="mb-3">{description}</p>
-										{!preview && <Code language={language} text={text} />}
-										{!!preview && (
-											<div className="grid min-w-0 snap-x snap-mandatory auto-cols-[100%] grid-flow-col items-start gap-4 overflow-x-auto md:snap-none md:grid-flow-row md:grid-cols-2 md:overflow-visible">
-												<Code
-													className="snap-start"
-													language={language}
-													text={text}
-												/>
-												<div className="min-w-0 snap-start">{preview}</div>
-											</div>
-										)}
-									</article>
-								),
-							)}
+							<div>
+								{section.entries.map(
+									(
+										{ id, kind, title, description, language, text, preview },
+										index,
+									) => (
+										<React.Fragment key={id}>
+											{index > 0 && <hr />}
+											<article id={id} className="min-w-0 scroll-mt-6">
+												<h3>
+													<small className="inline text-sm">{kind}</small>{" "}
+													{title}
+												</h3>
+												<p className="mb-3">{description}</p>
+												{!preview && <Code language={language} text={text} />}
+												{!!preview && (
+													<div className="grid min-w-0 snap-x snap-mandatory auto-cols-[100%] grid-flow-col items-start gap-4 overflow-x-auto md:snap-none md:grid-flow-row md:grid-cols-2 md:overflow-visible">
+														<Code
+															className="snap-start"
+															language={language}
+															text={text}
+														/>
+														<div className="min-w-0 snap-start">{preview}</div>
+													</div>
+												)}
+											</article>
+										</React.Fragment>
+									),
+								)}
+							</div>
 						</section>
 					))}
 					<section

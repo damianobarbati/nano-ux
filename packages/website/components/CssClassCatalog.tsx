@@ -1,5 +1,6 @@
 import cx from "clsx-tw";
 import { productColors } from "nano-ux";
+import { IPulse } from "nano-ux/icons";
 import React from "react";
 
 type CssClassCatalogProps = { className?: string };
@@ -30,6 +31,11 @@ const cards = [
 		classes: "card card-tint",
 		description: "Tinted card using the theme accent by default.",
 	},
+	{
+		name: "card-elevated",
+		classes: "card card-elevated",
+		description: "Add an inner highlight and a soft lift.",
+	},
 ];
 
 const tints = productColors.map((name) => `tint-${name}`);
@@ -41,11 +47,26 @@ const glows: { name: string; tint?: string }[] = [
 	...tints.map((tint) => ({ name: tint.replace(/^tint-/, "glow-"), tint })),
 ];
 
+const glowIcons = glows.map(({ name, tint }) => ({
+	name,
+	className: cx("text-[3rem]", tint && tint.replace(/^tint-/, "text-"), name),
+}));
+
+const textGlows = [
+	"text-glow",
+	"text-glow-brand",
+	...tints.map((tint) => tint.replace(/^tint-/, "text-glow-")),
+];
+
 const colorGridClassName =
 	"m-0 mt-3 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4";
 
 const colorSampleClassName = "grid min-w-0 place-items-center p-3";
-const tintedCardSampleClassName = cx("card card-tint", colorSampleClassName);
+
+const tintedCardSampleClassName = cx(
+	"card card-tint card-elevated",
+	colorSampleClassName,
+);
 
 const styles = [
 	{
@@ -135,6 +156,10 @@ const sections = [
 					theme accent or a theme color. Use a hex color in brackets with
 					nano-ux/tailwind.css.
 				</p>
+				<p>
+					The glow follows the rendered shape, so it applies to cards, SVG
+					icons, and masked elements.
+				</p>
 				<ul className={colorGridClassName}>
 					{[...glows, { name: "glow-[#0ff]" }].map(({ name, tint }) => (
 						<li
@@ -145,12 +170,20 @@ const sections = [
 						</li>
 					))}
 				</ul>
+				<ul className={cx(colorGridClassName, "mt-10")}>
+					{glowIcons.map(({ name, className }) => (
+						<li key={name} className="grid place-items-center gap-2">
+							<IPulse className={className} aria-hidden="true" />
+							<code className="text-sm">{`.${name}`}</code>
+						</li>
+					))}
+				</ul>
 			</>
 		),
 	},
 	{
 		id: "reference-css-text-glows",
-		names: ["text-glow", "text-glow-brand", "text-glow-*"],
+		names: [...textGlows, "text-glow-[#0ff]"],
 		content: (
 			<>
 				<p>
@@ -164,12 +197,7 @@ const sections = [
 					theme colors or custom colors.
 				</p>
 				<ul className={colorGridClassName}>
-					{[
-						"text-glow",
-						"text-glow-brand",
-						"text-glow-ocean",
-						"text-glow-[#0ff]",
-					].map((name) => (
+					{[...textGlows, "text-glow-[#0ff]"].map((name) => (
 						<li key={name} className={tintedCardSampleClassName}>
 							<code className={name}>{`.${name}`}</code>
 						</li>
@@ -230,14 +258,19 @@ export const CssClassCatalog = ({ className }: CssClassCatalogProps) => {
 			aria-labelledby="reference-classes-heading"
 		>
 			<h2 id="reference-classes-heading">CSS classes</h2>
-			{cssReferences.map(({ id, kind, title, content }) => (
-				<article key={id} id={id} className="min-w-0 scroll-mt-6">
-					<h3 className="mb-3">
-						<small className="inline text-sm">{kind}</small> {title}
-					</h3>
-					{content}
-				</article>
-			))}
+			<div>
+				{cssReferences.map(({ id, kind, title, content }, index) => (
+					<React.Fragment key={id}>
+						{index > 0 && <hr />}
+						<article id={id} className="min-w-0 scroll-mt-6">
+							<h3 className="mb-3">
+								<small className="inline text-sm">{kind}</small> {title}
+							</h3>
+							{content}
+						</article>
+					</React.Fragment>
+				))}
+			</div>
 		</section>
 	);
 };
