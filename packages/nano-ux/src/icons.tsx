@@ -34,6 +34,7 @@ export {
 } from "react-icons/fi";
 
 export {
+	HiEllipsisHorizontal as IPending,
 	HiOutlineAdjustmentsHorizontal as IFilter,
 	HiOutlineArrowDown as IArrowDown,
 	HiOutlineArrowDownTray as IDownload,
@@ -43,12 +44,15 @@ export {
 	HiOutlineArrowUpRight as IArrowUpRight,
 	HiOutlineCalendarDays as ICalendar,
 	HiOutlineChartBar as IBarChart,
+	HiOutlineChatBubbleLeftRight as IChat,
 	HiOutlineCodeBracket as ICode,
 	HiOutlineCog6Tooth as IGear,
 	HiOutlineEllipsisVertical as IEllipsis,
 	HiOutlineHome as IHome,
+	HiOutlineIdentification as IIdentification,
 	HiOutlineMagnifyingGlass as ISearch,
 	HiOutlinePencilSquare as IPencil,
+	HiOutlinePhoto as IUploadImage,
 	HiOutlinePlus as IPlus,
 	HiOutlineShieldCheck as IShieldCheck,
 	HiOutlineTrash as ITrash,
@@ -93,7 +97,7 @@ export {
 	SiUbuntu as IUbuntu,
 } from "react-icons/si";
 
-export { TbFaceId as IFaceScan } from "react-icons/tb";
+export { TbFaceId as IFaceScan, TbShieldLock as IGate } from "react-icons/tb";
 
 export { ISpinnerArc } from "./icons/ISpinnerArc.tsx";
 
