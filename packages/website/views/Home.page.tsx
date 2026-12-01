@@ -118,11 +118,11 @@ export const Page = () => {
 						data-theme-background
 						className="mt-6 flex flex-wrap justify-center gap-3"
 					>
-						<Button as="a" href="./documentation#setup">
-							Get started
-						</Button>
 						<Button as="a" href="#theme" variant="outline" color="secondary">
 							Try the theme
+						</Button>
+						<Button as="a" href="./documentation#setup">
+							Get started
 						</Button>
 					</div>
 				</div>
