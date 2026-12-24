@@ -5,6 +5,7 @@ import {
 	renameSync,
 	rmdirSync,
 } from "node:fs";
+
 import { resolve } from "node:path";
 import preset from "nano-ssg/preact";
 import { mergeConfig, searchForWorkspaceRoot } from "vite";
