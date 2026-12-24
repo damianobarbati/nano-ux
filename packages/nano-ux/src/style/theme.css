@@ -52,26 +52,26 @@
     }
 
     :where(
-        body,
-        header,
-        .card,
-        .card-shell,
-        .card-outline,
-        .card-ghost,
-        .control-field,
-        .control-label,
-        .control-checkbox,
-        .table-head,
-        .table-shell,
-        .table-row,
-        .table-header-cell,
-        .bg-bg,
-        .bg-surface,
-        .bg-layer,
-        .text-fg,
-        .text-fg-muted,
-        .border-border
-      ) {
+      body,
+      header,
+      .card,
+      .card-shell,
+      .card-outline,
+      .card-ghost,
+      .control-field,
+      .control-label,
+      .control-checkbox,
+      .table-head,
+      .table-shell,
+      .table-row,
+      .table-header-cell,
+      .bg-bg,
+      .bg-surface,
+      .bg-layer,
+      .text-fg,
+      .text-fg-muted,
+      .border-border
+    ) {
       transition:
         background-color 180ms ease,
         color 180ms ease,

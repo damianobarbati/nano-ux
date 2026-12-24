@@ -329,7 +329,6 @@ export const SelectMulti = (props: SelectMultiProps) => {
 	const change = (nextValue: string[]) => {
 		if (props.mode === "one") {
 			const value = nextValue[0] ?? "";
-
 			field.onChange(value);
 			props.onChange?.(value);
 		} else {

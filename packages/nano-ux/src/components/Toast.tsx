@@ -71,7 +71,6 @@ const ToastNotice = ({
 		}
 
 		const complete = () => finish(closing);
-
 		animation.addEventListener("finish", complete);
 		animation.addEventListener("cancel", complete);
 

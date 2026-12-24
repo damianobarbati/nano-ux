@@ -11,7 +11,6 @@ export const SaveButton = ({ className }: SaveButtonProps) => {
 		setLoading(true);
 
 		const { promise, resolve } = Promise.withResolvers<void>();
-
 		window.setTimeout(resolve, 500);
 		await promise;
 		setSaved(true);

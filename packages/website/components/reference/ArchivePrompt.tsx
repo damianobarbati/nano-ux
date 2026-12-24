@@ -12,7 +12,6 @@ export const ArchivePrompt = ({ className }: ArchivePromptProps) => {
 		setBusy(true);
 
 		const { promise, resolve } = Promise.withResolvers<void>();
-
 		window.setTimeout(resolve, 300);
 		await promise;
 		setArchived(true);

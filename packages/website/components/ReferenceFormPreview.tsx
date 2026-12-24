@@ -86,7 +86,6 @@ export const ReferenceFormPreview = ({
 
 const loadColors = async () => {
 	const { promise, resolve } = Promise.withResolvers<void>();
-
 	window.setTimeout(resolve, 2000);
 	await promise;
 	return colorOptions;

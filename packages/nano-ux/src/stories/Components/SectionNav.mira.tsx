@@ -39,7 +39,6 @@ const Gallery = function Preview(args: SectionNavProps) {
 
 	React.useEffect(() => {
 		const handleHashChange = () => setHash(window.location.hash);
-
 		window.addEventListener("hashchange", handleHashChange);
 		return () => window.removeEventListener("hashchange", handleHashChange);
 	}, []);

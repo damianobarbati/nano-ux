@@ -66,13 +66,33 @@ const terminalOutput = "$ pnpm build\nBuild complete.";
 
 const codeSample = "const count: number = 12;";
 
+const themeSource = import.meta.env.SSR
+	? (await import("../index.html?raw")).default
+	: document.head.innerHTML;
+
+const themeScript = themeSource.match(
+	/<script id="theme-init"[^>]*>[\s\S]*?\n\s*(\{.+\})\s*<\/script>/,
+);
+
+if (!themeScript) throw new Error("Missing inline theme script in index.html");
+
+const inlineThemeScript = `<script>${themeScript[1]}</script>`;
+
+const cdnThemeScript =
+	'<script src="https://cdn.jsdelivr.net/npm/nano-ux@0.0.41/dist/theme-init.js"></script>';
+
 const examples: ReferenceExample[] = [
 	{
 		id: "reference-theme",
 		kind: "Component",
 		title: "ThemeSelector",
-		description:
-			"The selector cycles through System, Light, and Dark. It restores the saved preference and uses defaultTheme when no preference is available.",
+		description: (
+			<>
+				The selector cycles through System, Light, and Dark. To apply the saved
+				theme before the first paint, add the{" "}
+				<a href="#theme-before-paint">theme script</a> to your page.
+			</>
+		),
 		language: "tsx",
 		text: headerSource,
 		preview: (
@@ -686,6 +706,26 @@ export const Reference = ({ className }: ReferenceProps) => {
 									</dl>
 								</div>
 							</figure>
+							<h4 id="theme-before-paint" className="mt-6 scroll-mt-6">
+								Apply the saved theme before first paint
+							</h4>
+							<p>
+								Add one of these scripts to <code>&lt;head&gt;</code> before
+								your stylesheets. Both use the system theme by default. If you
+								set <code>defaultTheme</code> on <code>ThemeSelector</code>, add
+								the same value to the script, for example{" "}
+								<code>data-default-theme="dark"</code>.
+							</p>
+							<div className="grid min-w-0 gap-4">
+								<figure className="min-w-0">
+									<figcaption>Vite or local HTML</figcaption>
+									<Code language="html" text={inlineThemeScript} />
+								</figure>
+								<figure className="min-w-0">
+									<figcaption>CDN with nano-ux 0.0.41</figcaption>
+									<Code language="html" text={cdnThemeScript} />
+								</figure>
+							</div>
 						</div>
 						<div id="setup-extend-theme" className="scroll-mt-6">
 							<h3>Extend the theme</h3>

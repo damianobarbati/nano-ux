@@ -2,6 +2,13 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8">
+    <script id="theme-init" data-default-theme="dark">
+      if (/\/theme-preview(?:\.html|\/)?$/.test(location.pathname)) {
+        document.currentScript.dataset.defaultTheme = "system";
+      }
+      // biome-ignore format: Generated from theme-init.ts for the one-line HTML example.
+      {let e=document.documentElement,t=document.currentScript,n=t&&t.getAttribute(`data-default-theme`);try{let e=localStorage,t=e.getItem(`nano-ux-theme`)===null?`nano-ui-theme`:`nano-ux-theme`,r=e.getItem(t),i=Number(e.getItem(`${t}-selected-at`)),a=new Date(i);i>0&&a.getHours()<3&&Date.now()>=a.setHours(3,0,0,0)||r!==`light`&&r!==`dark`&&r!==`system`||(n=r)}catch{}e.classList.toggle(`light`,n===`light`),e.classList.toggle(`dark`,n===`dark`)}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/logo-dark.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="./index.css">

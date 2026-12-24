@@ -1,3 +1,6 @@
+// oxlint-disable-next-line typescript/triple-slash-reference -- Emit the standalone script without importing it into the application.
+/// <reference path="../theme-init.ts" />
+
 export type Theme = "dark" | "light" | "system";
 
 type ThemeInput = { theme: Theme };

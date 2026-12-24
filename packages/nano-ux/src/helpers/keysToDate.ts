@@ -1,8 +1,5 @@
 type DateFormat =
-	| "YYYY-MM-DD"
-	| "YYYY-MM-DDTHH:mm"
-	| "YYYY-MM-DDTHH:mm:ss"
-	| "ISO";
+	"YYYY-MM-DD" | "YYYY-MM-DDTHH:mm" | "YYYY-MM-DDTHH:mm:ss" | "ISO";
 
 const formatDate = (value: string, format: DateFormat) => {
 	const date = new Date(

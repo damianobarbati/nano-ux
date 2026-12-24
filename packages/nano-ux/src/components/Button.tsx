@@ -10,8 +10,7 @@ import { Spinner } from "./Spinner.tsx";
 export { cx };
 
 type ButtonIcon =
-	| IconType
-	| { icon: IconType; visible: boolean; hideAfterMs?: number };
+	IconType | { icon: IconType; visible: boolean; hideAfterMs?: number };
 
 export const buttonColors = [
 	"primary",

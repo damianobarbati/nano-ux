@@ -15,7 +15,6 @@ export const ProfileForm = ({ className }: ProfileFormProps) => {
 			form={form}
 			onSubmit={async ({ name }) => {
 				const { promise, resolve } = Promise.withResolvers<void>();
-
 				window.setTimeout(resolve, 300);
 				await promise;
 				setSavedName(name);

@@ -54,7 +54,7 @@
     "dev:preview": "miral dev"
   },
   "dependencies": {
-    "@tanstack/react-table": "^9.3.1",
+    "@tanstack/react-table": "^9.3.7",
     "clsx-tw": "^1.0.9",
     "echarts": "^6.1.0",
     "prismjs": "^1.30.0",
@@ -64,22 +64,22 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/prismjs": "^1.26.6",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "miral": "0.0.9",
-    "preact": "^11.2.0",
+    "preact": "^11.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "react-hook-form": "^7.94.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6"
   },
   "peerDependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
-    "swr": "^2.4.1"
+    "react-hook-form": "^7.93.0",
+    "swr": "^2.5.1"
   }
 }
