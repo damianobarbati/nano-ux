@@ -37,7 +37,7 @@ export const useAutoScroll = <T extends HTMLElement = HTMLDivElement>({
 	);
 
 	const onScroll = React.useCallback(
-		(event: React.UIEvent<T>) => {
+		(event: { currentTarget: T }) => {
 			const { scrollHeight, clientHeight, scrollTop } = event.currentTarget;
 
 			following.current = scrollHeight - clientHeight - scrollTop < threshold;
