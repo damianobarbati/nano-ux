@@ -54,7 +54,7 @@
     "dev:preview": "miral dev"
   },
   "dependencies": {
-    "@tanstack/react-table": "^9.3.7",
+    "@tanstack/react-table": "^9.3.8",
     "clsx-tw": "^1.0.9",
     "echarts": "^6.1.0",
     "prismjs": "^1.30.0",

@@ -197,6 +197,11 @@ export {
 } from "./hooks/useAnchorScroll.ts";
 
 export {
+	type AutoScrollOptions,
+	useAutoScroll,
+} from "./hooks/useAutoScroll.ts";
+
+export {
 	type TablePageRequest,
 	type UseInfiniteTableOptions,
 	type UseInfiniteTableResult,
