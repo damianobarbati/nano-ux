@@ -1,8 +1,5 @@
 @theme {
-  --font-sans: var(
-    --font-family,
-    var(--nano-font-family, system-ui, sans-serif)
-  ); /* Default text font stack. */
+  --font-sans: var(--font-family, var(--nano-font-family, system-ui, sans-serif)); /* Default text font stack. */
   --font-brand: var(--font-sans); /* Brand text font stack. */
   --font-weight-body: 400; /* Default text weight. */
   --font-weight-label: 500; /* Label and small text weight. */
@@ -36,33 +33,17 @@
       5rem
     ); /* Hero heading size that scales with viewport width within fixed limits. */
     --h1-size: 1.75rem; /* Default level 1 heading size. */
-    --h1-size-lg: clamp(
-      3rem,
-      2.5rem +
-      2vw,
-      4rem
-    ); /* Level 1 heading size for the large scale. */
+    --h1-size-lg: clamp(3rem, 2.5rem + 2vw, 4rem); /* Level 1 heading size for the large scale. */
     --h1-line-height: 1.1; /* Level 1 heading line height relative to its font size. */
     --h2-size: 1.375rem; /* Default level 2 heading size. */
-    --h2-size-lg: clamp(
-      2rem,
-      1.5rem +
-      2vw,
-      3rem
-    ); /* Level 2 heading size for the large scale. */
+    --h2-size-lg: clamp(2rem, 1.5rem + 2vw, 3rem); /* Level 2 heading size for the large scale. */
     --h2-line-height: 1.2; /* Level 2 heading line height relative to its font size. */
     --h3-size: 1.125rem; /* Default level 3 heading size. */
-    --h3-size-lg: clamp(
-      1.5rem,
-      1.25rem +
-      1vw,
-      2rem
-    ); /* Level 3 heading size for the large scale. */
+    --h3-size-lg: clamp(1.5rem, 1.25rem + 1vw, 2rem); /* Level 3 heading size for the large scale. */
     --h3-line-height: 1.3; /* Level 3 heading line height relative to its font size. */
     --divider-spacing: 1em;
     --content-spacing: 0.5em; /* Space after text blocks that have a following sibling. */
-    --font-code:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* Code font stack. */
+    --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* Code font stack. */
     --small-size: 0.875em; /* Small text size relative to its parent. */
     --code-size: 0.875em; /* Code size relative to its parent. */
     --code-padding: 0.25em; /* Horizontal padding for inline code. */
@@ -91,9 +72,7 @@
 
   .typo-lg {
     --body-size: var(--body-size-lg); /* Use the large scale for body size. */
-    --body-line-height: var(
-      --body-line-height-lg
-    ); /* Use the large scale for body line height. */
+    --body-line-height: var(--body-line-height-lg); /* Use the large scale for body line height. */
     --h1-size: var(--h1-size-lg); /* Use the large scale for h1 size. */
     --h2-size: var(--h2-size-lg); /* Use the large scale for h2 size. */
     --h3-size: var(--h3-size-lg); /* Use the large scale for h3 size. */
@@ -104,9 +83,7 @@
   }
 
   .heading-hero {
-    --h1-size: var(
-      --h1-hero
-    ); /* Use the responsive hero size for this heading. */
+    --h1-size: var(--h1-hero); /* Use the responsive hero size for this heading. */
   }
 
   h1,
@@ -218,8 +195,7 @@
   blockquote {
     margin-block-start: 0;
     margin-inline: 0;
-    border-inline-start: var(--blockquote-border-width) solid
-      var(--color-border);
+    border-inline-start: var(--blockquote-border-width) solid var(--color-border);
     padding-inline-start: var(--blockquote-padding);
     color: var(--color-fg-muted);
   }
@@ -247,16 +223,6 @@
 
 @utility text-glow-* {
   text-shadow:
-    0 0 0.4em
-    color-mix(
-      in srgb,
-      --value(--text-glow-color-*, --color-*, [color]) 42%,
-      transparent
-    ),
-    0 0 0.9em
-    color-mix(
-      in srgb,
-      --value(--text-glow-color-*, --color-*, [color]) 24%,
-      transparent
-    );
+    0 0 0.4em color-mix(in srgb, --value(--text-glow-color-*, --color-*, [color]) 42%, transparent),
+    0 0 0.9em color-mix(in srgb, --value(--text-glow-color-*, --color-*, [color]) 24%, transparent);
 }

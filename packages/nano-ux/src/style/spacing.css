@@ -1,10 +1,6 @@
 :root {
   --site-max-width: 90rem; /* Page container maximum width. */
-  --site-gutter: clamp(
-    1.25rem,
-    4vw,
-    3.5rem
-  ); /* Page container inline padding. */
+  --site-gutter: clamp(1.25rem, 4vw, 3.5rem); /* Page container inline padding. */
 }
 
 @theme {

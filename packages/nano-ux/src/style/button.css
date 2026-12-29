@@ -51,20 +51,12 @@
 
   .button:hover:not(:disabled),
   .button.button-preview-hover:not(:disabled) {
-    --button-fill: color-mix(
-      in srgb,
-      var(--button-state-surface) 90%,
-      var(--button-state-color)
-    );
+    --button-fill: color-mix(in srgb, var(--button-state-surface) 90%, var(--button-state-color));
     background-color: var(--button-fill);
     border-color: var(--button-border-color);
   }
   .button:active:not(:disabled) {
-    --button-fill: color-mix(
-      in srgb,
-      var(--button-state-surface) 80%,
-      var(--button-state-color)
-    );
+    --button-fill: color-mix(in srgb, var(--button-state-surface) 80%, var(--button-state-color));
     background-color: var(--button-fill);
     border-color: var(--button-border-color);
   }
@@ -86,11 +78,7 @@
     display: inline-flex;
     align-items: center;
     gap: inherit;
-    translate: calc(
-        var(--button-left-offset, 0rem) +
-        var(--button-right-offset, 0rem)
-      )
-      0;
+    translate: calc(var(--button-left-offset, 0rem) + var(--button-right-offset, 0rem)) 0;
   }
 
   .button-content:has(> .button-icon[data-side="left"][data-visible="false"]) {
@@ -123,10 +111,7 @@
   .button-primary {
     --button-tone: var(--theme-primary, var(--color-brand, var(--color-fg)));
     --button-on-solid: var(--theme-on-primary, var(--color-bg));
-    --button-edge: var(
-      --theme-primary,
-      var(--color-brand, var(--color-border))
-    );
+    --button-edge: var(--theme-primary, var(--color-brand, var(--color-border)));
     --button-surface: color-mix(
       in srgb,
       var(--theme-primary, var(--color-brand, var(--color-surface))) 12%,
@@ -135,10 +120,7 @@
   }
   @supports (color: contrast-color(black)) {
     .button-primary {
-      --button-on-solid: var(
-        --theme-on-primary,
-        contrast-color(var(--button-tone))
-      );
+      --button-on-solid: var(--theme-on-primary, contrast-color(var(--button-tone)));
     }
   }
   .button-secondary {
@@ -182,10 +164,7 @@
   }
   .button-solid {
     /* Classify the fill as dark, intermediate, or light using its relative luminance. */
-    --button-icon-surface: color(
-      from var(--button-fill) xyz-d65 0
-        calc((sign(y - 0.06) + sign(y - 0.6) + 2) / 4) 0
-    );
+    --button-icon-surface: color(from var(--button-fill) xyz-d65 0 calc((sign(y - 0.06) + sign(y - 0.6) + 2) / 4) 0);
     container-name: button-fill;
     --button-success: var(--color-success);
     --button-danger: var(--color-danger);
@@ -202,18 +181,9 @@
   .button-solid .button-icon {
     --icon-contrast: var(--button-on-solid, var(--color-bg));
     /* Restore chroma after mixing so the status hue stays recognizable. */
-    --color-success: oklch(
-      from color-mix(in oklch, var(--button-success) 25%, var(--icon-contrast))
-        l calc(c * 2) h
-    );
-    --color-warning: oklch(
-      from color-mix(in oklch, var(--button-warning) 25%, var(--icon-contrast))
-        l calc(c * 2) h
-    );
-    --color-danger: oklch(
-      from color-mix(in oklch, var(--button-danger) 25%, var(--icon-contrast)) l
-        calc(c * 2) h
-    );
+    --color-success: oklch(from color-mix(in oklch, var(--button-success) 25%, var(--icon-contrast)) l calc(c * 2) h);
+    --color-warning: oklch(from color-mix(in oklch, var(--button-warning) 25%, var(--icon-contrast)) l calc(c * 2) h);
+    --color-danger: oklch(from color-mix(in oklch, var(--button-danger) 25%, var(--icon-contrast)) l calc(c * 2) h);
   }
   @supports (color: contrast-color(black)) {
     .button-solid .button-icon {
@@ -296,16 +266,13 @@
 
   @keyframes button-pulse {
     0% {
-      box-shadow: 0 0 0 2px
-        color-mix(in srgb, var(--button-pulse-resolved-color) 65%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--button-pulse-resolved-color) 65%, transparent);
     }
     70% {
-      box-shadow: 0 0 0 10px
-        color-mix(in srgb, var(--button-pulse-resolved-color) 25%, transparent);
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--button-pulse-resolved-color) 25%, transparent);
     }
     100% {
-      box-shadow: 0 0 0 14px
-        color-mix(in srgb, var(--button-pulse-resolved-color) 0%, transparent);
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--button-pulse-resolved-color) 0%, transparent);
     }
   }
 
