@@ -161,7 +161,7 @@ export const ThemeSelector = ({
     <div className={cx("fixed right-4 bottom-4 z-50", className)}>
       <Tooltip content={themeLabel} placement={tooltipPlacement}>
         <button
-          className="relative grid size-11 cursor-pointer place-items-center rounded-control border border-border bg-surface text-fg hover:bg-layer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="relative grid size-11 cursor-pointer place-items-center rounded-control border border-border bg-surface text-fg hover:bg-layer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
           aria-label={themeLabel}
           onClick={handleClick}
           type="button"

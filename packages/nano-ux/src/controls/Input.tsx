@@ -98,7 +98,7 @@ export const Input = ({
           <button
             type="button"
             title={strings?.clearSearch ?? "Clear search"}
-            className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+            className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-fg"
             onClick={clear}
           >
             <IClose className="size-4" />

@@ -514,7 +514,7 @@ export const SelectMulti = (props: SelectMultiProps) => {
           )}
           {hasBulkAction && (
             <button
-              className="block w-full cursor-pointer rounded-control py-2 pr-3 pl-9 text-left text-sm font-medium text-fg hover:bg-layer focus:bg-layer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+              className="block w-full cursor-pointer rounded-control py-2 pr-3 pl-9 text-left text-sm font-medium text-fg hover:bg-layer focus:bg-layer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-fg"
               type="button"
               ref={bulkAction}
               onFocus={() => {

@@ -57,7 +57,7 @@ export const Toggle = ({
         aria-invalid={Boolean(field.error) || props["aria-invalid"]}
       />
       {label}
-      <span className="relative h-5 w-9 shrink-0 rounded-full bg-border transition-colors peer-checked:bg-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:border after:border-border after:bg-surface after:transition-transform peer-checked:after:translate-x-4" />
+      <span className="relative h-5 w-9 shrink-0 rounded-full bg-border outline-fg transition-colors peer-checked:bg-fg peer-checked:outline-surface peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:border after:border-border after:bg-surface after:transition-transform peer-checked:after:translate-x-4" />
       <FieldMessage error={field.error} helpText={helpText} />
     </label>
   );

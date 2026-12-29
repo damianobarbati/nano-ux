@@ -45,7 +45,7 @@ export const Slider = ({
       <input
         {...props}
         {...field.registration}
-        className="h-10 w-full min-w-0 cursor-pointer accent-[var(--color-brand,var(--theme-fg))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-10 w-full min-w-0 cursor-pointer accent-[var(--color-brand,var(--theme-fg))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
         id={field.id}
         type="range"
         aria-invalid={Boolean(field.error) || props["aria-invalid"]}
